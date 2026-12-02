@@ -27,6 +27,8 @@ namespace eCommerceApp.Host.Controllers
         [HttpPost("Add")]
         public async Task<IActionResult> Add(CreateCategory category)
         {
+            if(!ModelState.IsValid) return BadRequest(ModelState);
+
             var result = await categoryService.AddAsync(category);
             return result.Success ? Ok(result) : BadRequest(result);
         }
@@ -36,6 +38,8 @@ namespace eCommerceApp.Host.Controllers
         [HttpPut("Update")]
         public async Task<IActionResult> Update(UpdateCategory category)
         {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
             var result = await categoryService.UpdateAsync(category);
             return result.Success ? Ok(result) : BadRequest(result);
         }
